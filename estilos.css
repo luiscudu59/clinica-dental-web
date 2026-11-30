@@ -1,0 +1,731 @@
+/* =========================================
+   VARIABLES DE COLORES (ÁREA DE SALUD)
+   Misma paleta aprobada: lila claro, azul clínico y verde
+   ========================================= */
+
+:root {
+    /* Lila muy claro y sofisticado (combina con tu logotipo) */
+    --color-primary: #a29bfe;
+    --color-primary-hover: #8c7ae6;
+
+    /* Azul clínico para inspirar confianza y profesionalismo */
+    --color-secondary: #0984e3;
+
+    /* Promociones / Alertas suaves */
+    --color-promo: #e17055;
+
+    /* Precios / Éxito (Verde clínico suave) */
+    --color-price: #00b894;
+
+    /* Fondos limpios y frescos */
+    --color-bg-body: #f8f9fa;
+    --color-bg-card: #ffffff;
+
+    /* Textos con buen contraste para accesibilidad en salud */
+    --color-text-dark: #2d3436;
+    --color-text-muted: #636e72;
+
+    --border-radius: 10px;
+
+    --shadow-soft: 
+        0 4px 15px rgba(0, 0, 0, 0.04);
+
+    --shadow-hover: 
+        0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg-body);
+    color: var(--color-text-dark);
+    font-family: 
+        'Segoe UI', 
+        system-ui, 
+        -apple-system, 
+        sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   CABECERA FIJA
+   ========================================= */
+
+.header {
+    background-color: #ffffff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 3px solid var(--color-primary);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/* =========================================
+   LOGOTIPO
+   ========================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.header-titles h1 {
+    color: var(--color-text-dark);
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   MENÚ DE NAVEGACIÓN (Diseño tipo píldora)
+   ========================================= */
+
+.nav-bar {
+    background-color: #f1f2f6;
+    padding: 6px 12px;
+    border-radius: 30px;
+    border: 1px solid #dfe4ea;
+}
+
+.nav-bar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.nav-bar ul li a {
+    display: block;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 0.88em;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-bar ul li a:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* Botón especial de agendar valoración en el menú */
+.nav-bar ul li a.nav-cta {
+    background-color: var(--color-promo);
+    color: #ffffff;
+    margin-left: 5px;
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+.nav-bar ul li a.nav-cta:hover {
+    background-color: #d63031;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+   ========================================= */
+
+.contenido {
+    width: 92%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-top: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+
+/* =========================================
+   TARJETAS DE SECCIÓN
+   ========================================= */
+
+.card-section {
+    background-color: var(--color-bg-card);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #dfe6e9;
+    scroll-margin-top: 160px;
+}
+
+.card-section h2 {
+    color: var(--color-secondary);
+    margin-top: 0;
+    font-size: 1.5em;
+    border-bottom: 2px solid #f1f2f6;
+    padding-bottom: 10px;
+}
+
+
+/* =========================================
+   BANNER DE BENEFICIOS
+   ========================================= */
+
+.features-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+}
+
+.feature-item {
+    padding: 10px;
+}
+
+.feature-item strong {
+    display: block;
+    color: var(--color-secondary);
+    font-size: 1.05em;
+}
+
+.feature-item span {
+    font-size: 0.85em;
+    color: var(--color-text-muted);
+}
+
+
+/* =========================================
+   CATÁLOGO DE PRODUCTOS Y SERVICIOS
+   ========================================= */
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-primary);
+}
+
+/* Borde superior lila para diferenciar las tarjetas explicativas de servicios */
+.service-card {
+    border-top: 4px solid var(--color-primary);
+}
+
+/* Etiqueta suave al pie de cada servicio indicando que requiere valoración */
+.service-note {
+    display: block;
+    margin-top: 10px;
+    padding: 7px 10px;
+    background-color: #f1f2f6;
+    color: var(--color-secondary);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-align: center;
+}
+
+.badge-discount {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--color-promo);
+    color: #ffffff;
+    font-size: 0.75em;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+.product-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.product-title {
+    font-size: 1.05em;
+    font-weight: 700;
+    margin: 5px 0;
+    color: var(--color-text-dark);
+}
+
+.product-desc {
+    font-size: 0.86em;
+    color: var(--color-text-muted);
+    margin: 6px 0 10px 0;
+}
+
+.price-container {
+    margin: 10px 0;
+}
+
+.current-price {
+    font-size: 1.15em;
+    font-weight: bold;
+    color: var(--color-price);
+}
+
+
+/* =========================================
+   BOTONES DE ACCIÓN Y REDES
+   ========================================= */
+
+.btn-buy {
+    display: block;
+    width: 100%;
+    background-color: var(--color-secondary);
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 0;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 10px;
+}
+
+.btn-buy:hover {
+    background-color: #0077b6;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background-color: #f1f2f6;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1px solid #dfe4ea;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #dfe6e9;
+}
+
+/* Botón verde clínico para WhatsApp */
+.btn-whatsapp {
+    display: block;
+    background-color: var(--color-price);
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #009b7d;
+}
+
+/* Botón lila para Instagram (armónico con la paleta) */
+.btn-instagram {
+    display: block;
+    background-color: var(--color-primary-hover);
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-instagram:hover {
+    background-color: #706fd3;
+}
+
+/* Botón azul oscuro para Facebook */
+.btn-facebook {
+    display: block;
+    background-color: #2c3e50;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-facebook:hover {
+    background-color: #1a252f;
+}
+
+
+/* =========================================
+   TABLA DEL CARRITO DE COMPRAS
+   ========================================= */
+
+.tabla-carrito {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.carrito-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.92em;
+}
+
+.carrito-tabla th {
+    background-color: #f1f2f6;
+    color: var(--color-text-dark);
+    padding: 12px 10px;
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.carrito-tabla td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #dfe6e9;
+    vertical-align: middle;
+}
+
+.resumen-compra {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #f1f2f6;
+}
+
+.resumen-compra h3 {
+    margin: 0;
+    color: var(--color-text-dark);
+}
+
+#total-compra {
+    color: var(--color-price);
+}
+
+.acciones-carrito {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.acciones-carrito .btn-buy,
+.acciones-carrito .btn-secondary {
+    width: auto;
+    padding: 10px 18px;
+    margin-top: 0;
+}
+
+.btn-eliminar {
+    background-color: var(--color-promo);
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-eliminar:hover {
+    background-color: #d63031;
+}
+
+
+/* =========================================
+   VIDEO DE VALORACIÓN
+   ========================================= */
+
+.seccion-video {
+    text-align: center;
+    margin-top: 15px;
+}
+
+video {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================
+   ATENCIÓN PERSONALIZADA Y FOOTER
+   ========================================= */
+
+.contacto {
+    text-align: center;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.contact-buttons .btn-buy,
+.contact-buttons .btn-whatsapp,
+.contact-buttons .btn-instagram,
+.contact-buttons .btn-facebook {
+    width: auto;
+    min-width: 165px;
+    padding: 11px 20px;
+    margin-top: 0;
+}
+
+.footer {
+    background-color: #2d3436;
+    color: #dfe6e9;
+    margin-top: 50px;
+    padding: 35px 20px 15px 20px;
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.footer-column h3 {
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.footer-column p {
+    margin: 5px 0;
+    font-size: 0.9em;
+    color: #b2bec3;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 1px solid #ffffff;
+}
+
+.map-link:hover {
+    color: var(--color-primary);
+}
+
+.footer-bottom {
+    max-width: 1000px;
+    margin: 30px auto 0 auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.8em;
+    color: #b2bec3;
+}
+
+
+/* =========================================
+   DISEÑO RESPONSIVO
+   ========================================= */
+
+@media (max-width: 850px) {
+    .header-content {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 15px;
+    }
+
+    .brand {
+        justify-content: center;
+    }
+
+    .nav-bar {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .nav-bar ul {
+        justify-content: center;
+    }
+
+    .nav-bar ul li a {
+        padding: 6px 10px;
+        font-size: 0.8em;
+    }
+
+    .contenido {
+        padding-top: 175px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-titles h1 {
+        font-size: 1.2em;
+    }
+
+    .subtitle {
+        font-size: 0.75em;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .nav-bar ul li a {
+        padding: 5px 8px;
+        font-size: 0.75em;
+    }
+
+    .contenido {
+        width: 94%;
+        padding-top: 180px;
+    }
+
+    .card-section {
+        padding: 20px;
+    }
+}
+
+
+/* =========================================
+   ESTADOS DE BOTÓN AGREGADO Y CONTROLES
+   (Conservados exactamente de tu código)
+   ========================================= */
+
+/* BOTÓN NORMAL - AZUL */
+.product-card .btn-buy {
+    background-color: #0984e3;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* BOTÓN AGREGADO - VERDE */
+.product-card .btn-buy.producto-agregado {
+    background-color: #00b894;
+    color: white;
+    cursor: default;
+}
+
+/* MANTENER VERDE AL PASAR EL MOUSE */
+.product-card .btn-buy.producto-agregado:hover {
+    background-color: #009b7d;
+}
+
+/* Controles de cantidad en el carrito */
+.controles-cantidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Botones de aumentar (+) y disminuir (-) */
+.btn-cantidad {
+    background-color: #0984e3;
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cantidad:hover {
+    background-color: #0769b5;
+}
+
+/* Número de productos */
+.numero-cantidad {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2d3436;
+    min-width: 20px;
+    text-align: center;
+}
